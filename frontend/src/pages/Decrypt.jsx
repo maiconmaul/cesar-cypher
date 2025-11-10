@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import axios from 'axios';
+import { FiUnlock, FiKey, FiCopy, FiCheckCircle, FiAlertCircle } from 'react-icons/fi';
 import './Cipher.css';
 
 const Decrypt = () => {
@@ -48,12 +49,20 @@ const Decrypt = () => {
   return (
     <div className="cipher-container">
       <div className="cipher-card">
-        <h2 className="cipher-title">🔓 Descriptografar Mensagem</h2>
+        <div className="cipher-header">
+          <FiUnlock className="cipher-icon" />
+          <h2 className="cipher-title">Descriptografar Mensagem</h2>
+        </div>
         <p className="cipher-description">
           Digite a mensagem criptografada e o hash correspondente para descriptografar usando a Cifra de César.
         </p>
 
-        {error && <div className="error-message">{error}</div>}
+        {error && (
+          <div className="error-message">
+            <FiAlertCircle className="error-icon" />
+            {error}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="cipher-form">
           <div className="form-group">
@@ -70,7 +79,10 @@ const Decrypt = () => {
           </div>
 
           <div className="form-group">
-            <label htmlFor="hash">Hash (Chave Privada)</label>
+            <label htmlFor="hash">
+              <FiKey className="input-icon" />
+              Hash (Chave Privada)
+            </label>
             <input
               type="text"
               id="hash"
@@ -85,7 +97,8 @@ const Decrypt = () => {
             </small>
           </div>
 
-          <button type="submit" className="cipher-button" disabled={loading}>
+          <button type="submit" className="btn-outline cipher-button" disabled={loading}>
+            <FiUnlock className="btn-icon" />
             {loading ? 'Descriptografando...' : 'Descriptografar'}
           </button>
         </form>
@@ -93,14 +106,18 @@ const Decrypt = () => {
         {decryptedMessage && (
           <div className="result-container">
             <div className="result-box success-box">
-              <h3>✅ Mensagem Descriptografada:</h3>
+              <h3>
+                <FiCheckCircle className="success-icon" />
+                Mensagem Descriptografada:
+              </h3>
               <div className="result-content">
                 <code className="decrypted-text">{decryptedMessage}</code>
                 <button
                   onClick={() => copyToClipboard(decryptedMessage)}
-                  className="copy-button"
+                  className="btn-outline copy-button"
                 >
-                  📋 Copiar
+                  <FiCopy className="btn-icon" />
+                  Copiar
                 </button>
               </div>
             </div>
@@ -112,4 +129,3 @@ const Decrypt = () => {
 };
 
 export default Decrypt;
-

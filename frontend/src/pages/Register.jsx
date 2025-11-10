@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { FiUserPlus, FiUser, FiLock, FiLogIn } from 'react-icons/fi';
 import './Auth.css';
 
 const Register = () => {
@@ -47,8 +48,11 @@ const Register = () => {
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <h1 className="auth-title">📝 Cadastro</h1>
-        <p className="auth-subtitle">Crie sua conta</p>
+        <div className="login-header">
+          <FiUserPlus className="login-icon" />
+          <h1 className="auth-title">Cadastro</h1>
+          <p className="auth-subtitle">Crie sua conta</p>
+        </div>
 
         {error && <div className="error-message">{error}</div>}
         {success && (
@@ -59,7 +63,10 @@ const Register = () => {
 
         <form onSubmit={handleSubmit} className="auth-form">
           <div className="form-group">
-            <label htmlFor="username">Usuário</label>
+            <label htmlFor="username">
+              <FiUser className="input-icon" />
+              Usuário
+            </label>
             <input
               type="text"
               id="username"
@@ -72,7 +79,10 @@ const Register = () => {
           </div>
 
           <div className="form-group">
-            <label htmlFor="password">Senha</label>
+            <label htmlFor="password">
+              <FiLock className="input-icon" />
+              Senha
+            </label>
             <input
               type="password"
               id="password"
@@ -86,7 +96,10 @@ const Register = () => {
           </div>
 
           <div className="form-group">
-            <label htmlFor="confirmPassword">Confirmar Senha</label>
+            <label htmlFor="confirmPassword">
+              <FiLock className="input-icon" />
+              Confirmar Senha
+            </label>
             <input
               type="password"
               id="confirmPassword"
@@ -100,6 +113,7 @@ const Register = () => {
           </div>
 
           <button type="submit" className="auth-button" disabled={loading}>
+            <FiUserPlus className="btn-icon" />
             {loading ? 'Criando conta...' : 'Criar Conta'}
           </button>
         </form>
@@ -113,4 +127,3 @@ const Register = () => {
 };
 
 export default Register;
-

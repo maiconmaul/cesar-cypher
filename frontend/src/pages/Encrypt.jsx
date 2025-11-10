@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import axios from 'axios';
+import { FiLock, FiKey, FiCopy, FiAlertCircle } from 'react-icons/fi';
 import './Cipher.css';
 
 const Encrypt = () => {
@@ -51,12 +52,20 @@ const Encrypt = () => {
   return (
     <div className="cipher-container">
       <div className="cipher-card">
-        <h2 className="cipher-title">🔒 Criptografar Mensagem</h2>
+        <div className="cipher-header">
+          <FiLock className="cipher-icon" />
+          <h2 className="cipher-title">Criptografar Mensagem</h2>
+        </div>
         <p className="cipher-description">
           Digite sua mensagem e o passo (número de casas a serem deslocadas) para criptografar usando a Cifra de César.
         </p>
 
-        {error && <div className="error-message">{error}</div>}
+        {error && (
+          <div className="error-message">
+            <FiAlertCircle className="error-icon" />
+            {error}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="cipher-form">
           <div className="form-group">
@@ -88,7 +97,8 @@ const Encrypt = () => {
             </small>
           </div>
 
-          <button type="submit" className="cipher-button" disabled={loading}>
+          <button type="submit" className="btn-outline cipher-button" disabled={loading}>
+            <FiLock className="btn-icon" />
             {loading ? 'Criptografando...' : 'Criptografar'}
           </button>
         </form>
@@ -101,25 +111,31 @@ const Encrypt = () => {
                 <code>{encryptedMessage}</code>
                 <button
                   onClick={() => copyToClipboard(encryptedMessage)}
-                  className="copy-button"
+                  className="btn-outline copy-button"
                 >
-                  📋 Copiar
+                  <FiCopy className="btn-icon" />
+                  Copiar
                 </button>
               </div>
             </div>
 
             <div className="result-box hash-box">
-              <h3>🔑 Hash (Chave Privada):</h3>
+              <h3>
+                <FiKey className="hash-icon" />
+                Hash (Chave Privada):
+              </h3>
               <p className="hash-warning">
-                ⚠️ Guarde este hash com segurança! Ele será necessário para descriptografar e só pode ser usado uma vez.
+                <FiAlertCircle className="warning-icon" />
+                Guarde este hash com segurança! Ele será necessário para descriptografar e só pode ser usado uma vez.
               </p>
               <div className="result-content">
                 <code className="hash-code">{hash}</code>
                 <button
                   onClick={() => copyToClipboard(hash)}
-                  className="copy-button"
+                  className="btn-outline copy-button"
                 >
-                  📋 Copiar
+                  <FiCopy className="btn-icon" />
+                  Copiar
                 </button>
               </div>
             </div>
@@ -131,4 +147,3 @@ const Encrypt = () => {
 };
 
 export default Encrypt;
-
